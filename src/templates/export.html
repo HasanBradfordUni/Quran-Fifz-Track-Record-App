@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="section-title">Export Hifz Sessions</h2>
+
+<form method="POST">
+
+    <label>Select Export Type</label>
+    <select name="export_type" required>
+        <option value="csv">CSV File</option>
+        <option value="pdf">PDF File</option>
+    </select>
+
+    <label>Start Date</label>
+    <input type="date" name="start_date" required>
+
+    <label>End Date</label>
+    <input type="date" name="end_date" required>
+
+    <button type="submit">Export</button>
+</form>
+
+{% endblock %}

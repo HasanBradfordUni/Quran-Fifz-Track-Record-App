@@ -1,0 +1,17 @@
+Future improvements - Quran Hifz Tracker App
+
+Feature				Suitability	Implementation 	Priority
+						difficulty	
+Weak Areas Analysis 		10/10		6/10		5/10
+Memorisation Coverage Heatmap 	9/10		7/10		6/10
+Surah Completion Tracker	9/10		5/10		7/10
+Session Editing 		9/10		5/10		7/10
+Session Deletion		9/10		2/10		9/10
+Test Scores 			8/10		6/10		8/10
+Revision History Timeline	8/10		4/10		7/10
+Search Sessions			8/10		3/10		6/10
+Audio Speed Controls		8/10		2/10		8/10
+Multiple Reciters 		7/10		5/10		4/10
+Bookmark Rukus			7/10		3/10		6/10
+Export Planner 			7/10		3/10		6/10
+Dark Mode			6/10		2/10		3/10

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="section-title">Record Daily Hifz</h2>
+
+<form method="POST">
+    <label>Date</label>
+    <input type="date" name="date" required>
+
+    <label>Label</label>
+    <select name="label" required>
+        <option value="MANZIL">Manzil</option>
+        <option value="SABAQ">Sabaq</option>
+        <option value="SABQEE">Sabqee</option>
+        <option value="REVISION">Revision</option>
+        <option value="TEST_PREP">Test Prep</option>
+    </select>
+
+    <label>Start Surah</label>
+    <select name="start_surah" onchange="fetchAyahs(this.value, 'start_ayah')" required>
+        {% for s in surahs %}
+            <option value="{{ s[0] }}">Surah {{ s[1] }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Start Para</label>
+    <select name="start_para" onchange="fetchRukus1(this.value, 'start_ruku')" required>
+        {% for i in range(1,31) %}
+            <option value="{{ i }}">Para {{ i }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Start Ruku</label>
+    <select name="start_ruku" id="start_ruku" onchange="fetchAyahs2(this.value, document.querySelector('select[name=start_para]').value, 'start_ayah')" required>
+        {% for r in rukus %}
+            <option value="{{ r[6] }}">Para Ruku {{ r[6] }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Start Ayah</label>
+    <select id="start_ayah" name="start_ayah"></select>
+
+    <label>End Surah</label>
+    <select name="end_surah" onchange="fetchAyahs(this.value, 'end_ayah')" required>
+        {% for s in surahs %}
+            <option value="{{ s[0] }}">{{ s[1] }}</option>
+        {% endfor %}
+    </select>
+
+    <label>End Para</label>
+    <select name="end_para" onchange="fetchRukus1(this.value, 'end_ruku')" required>
+        {% for i in range(1,31) %}
+            <option value="{{ i }}">Para {{ i }}</option>
+        {% endfor %}
+    </select>
+
+    <label>End Ruku</label>
+    <select name="end_ruku" id="end_ruku" onchange="fetchAyahs2(this.value, document.querySelector('select[name=end_para]').value, 'end_ayah')" required>
+        {% for r in rukus %}
+            <option value="{{ r[6] }}">Para Ruku {{ r[6] }}</option>
+        {% endfor %}
+    </select>
+
+    <label>End Ayah</label>
+    <select id="end_ayah" name="end_ayah" required></select>
+
+    <button type="submit">Save Entry</button>
+</form>
+
+<script>
+    // Auto-load ayahs for first surah on page load and rukus for para 1
+    window.onload = function() {
+        const firstSurah = document.querySelector("select[name='start_surah']").value;
+        fetchAyahs(firstSurah, "start_ayah");
+        fetchAyahs(firstSurah, "end_ayah");
+	fetchRukus1(1, "start_ruku");
+        fetchRukus1(1, "end_ruku");
+    };
+</script>
+
+{% endblock %}

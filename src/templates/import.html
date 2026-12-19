@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="section-title">Import Hifz Sessions</h2>
+
+<div class="planner-info">
+    <p>
+        Import multiple Hifz sessions from a CSV file.
+    </p>
+
+    <p>
+        The CSV file should contain one session per row using the following columns:
+    </p>
+
+    <ul>
+        <li>Date</li>
+        <li>Label</li>
+        <li>Start Ruku</li>
+        <li>Start Surah</li>
+        <li>Start Ayah</li>
+        <li>End Ruku</li>
+        <li>End Surah</li>
+        <li>End Ayah</li>
+    </ul>
+
+    <p>
+        Invalid rows will be skipped automatically during the import process.
+    </p>
+</div>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <label>Select CSV File</label>
+
+    <input type="file"
+           name="session_file"
+           accept=".csv"
+           required>
+
+    <button type="submit">
+        Import Sessions
+    </button>
+
+</form>
+
+{% if import_results is defined %}
+
+<hr>
+
+<h3>Import Results</h3>
+
+<p>
+    Successfully Imported: {{ import_results.successful }}
+</p>
+
+<p>
+    Failed Imports: {{ import_results.failed }}
+</p>
+
+{% if import_results.errors %}
+<h4>Errors</h4>
+
+<ul>
+    {% for error in import_results.errors %}
+        <li>{{ error }}</li>
+    {% endfor %}
+</ul>
+
+{% endif %}
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="section-title">Generate Random Ruku Test</h2>
+
+<form method="POST">
+    <label>From Para (Juz)</label>
+    <input type="number" name="from_para" id="from_para" min="1" max="30" onchange="fetchRukus1(this.value, 'start_ruku')" required>
+
+    <label>From Ruku</label>
+    <select name="start_ruku" id="start_ruku" required>
+        {% for r in rukus %}
+            <option value="{{ r[6] }}">Para Ruku {{ r[6] }}</option>
+        {% endfor %}
+    </select>
+
+    <label>To Para (Juz)</label>
+    <input type="number" name="to_para" min="1" max="30" onchange="fetchRukus1(this.value, 'end_ruku')" required>
+
+    <label>End Ruku</label>
+    <select name="end_ruku" id="end_ruku" required>
+        {% for r in rukus %}
+            <option value="{{ r[6] }}">Para Ruku {{ r[6] }}</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Generate Test</button>
+</form>
+
+{% if test_ayahs %}
+    {% for test_ayah in test_ayahs %}
+    <hr>
+    <h3>Test Ayah from Para {{ test_ayah[4] }} and Surah {{ test_ayah[1] }}</h3>
+    <p><strong>Ayah:</strong> {{ test_ayah[2] }}</p>
+    <p>{{ test_ayah[5] }}
+    <p><strong>Ruku:</strong> {{ test_ayah[3] }}</p>
+    <br>
+    {% endfor %}
+{% endif %}
+
+<script>
+    // Auto-load rukus for para 1
+    window.onload = function() {
+	fetchRukus1(1, "start_ruku");
+        fetchRukus1(1, "end_ruku");
+    };
+</script>
+
+{% endblock %}

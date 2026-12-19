@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="section-title">✅ Revision Day Complete</h2>
+
+<div class="stat-card">
+
+    <h3>Excellent Work!</h3>
+
+    <p>
+        You have successfully completed Day {{ planner_day }}
+        of your revision plan.
+    </p>
+
+    <p>
+        All rukus assigned for today have been reviewed.
+    </p>
+
+    <p>
+        Return tomorrow to continue with the next day of your planner,
+        or generate a new plan if your revision priorities have changed.
+    </p>
+
+</div>
+
+<br>
+
+<div style="display:flex; gap:10px;">
+
+    <a href="/" class="dashboard-btn">
+        Return To Dashboard
+    </a>
+
+    <a href="/hifz/planner" class="dashboard-btn">
+        View Planner
+    </a>
+
+</div>
+
+{% if planner_day == total_days %}
+<br>
+
+<div class="stat-card">
+
+    <h3>🎉 Planner Complete!</h3>
+
+    <p>
+        You have completed every day in your revision plan.
+    </p>
+
+    <p>
+        Consider generating a fresh Fixed or Adaptive plan based on your
+        latest memorisation history.
+    </p>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

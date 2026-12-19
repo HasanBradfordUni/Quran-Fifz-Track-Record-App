@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="section-title">Hifz Revision Planner</h2>
+
+<div class="planner-info">
+    <p>
+        The Hifz Planner generates a personalised revision plan using your existing memorisation history.
+    </p>
+
+    <p>
+        <strong>Fixed Plan</strong> uses all previously memorised content and splits it across the
+        number of days selected.
+    </p>
+
+    <p>
+        <strong>Adaptive Plan</strong> prioritises content that has not been revised recently,
+        helping implement a simple spaced-revision approach.
+    </p>
+
+    <p>
+        Once generated, each day of the plan can be opened directly in Practice Mode.
+        Practice Mode will then only show the rukus and ayat assigned to that day's plan.
+    </p>
+</div>
+
+<form method="POST">
+
+    <label>Planner Type</label>
+    <select name="plan_type" required>
+        <option value="fixed">Fixed Revision Plan</option>
+        <option value="adaptive">Adaptive Revision Plan</option>
+    </select>
+
+    <label>Number Of Days</label>
+    <input type="number"
+           name="days"
+           min="1"
+           max="30"
+           value="7"
+           required>
+
+    <label>Coverage Percentage</label>
+    <input type="number"
+           name="coverage"
+           min="1"
+           max="100"
+           value="100"
+           required>
+
+    <button type="submit">
+        Generate Plan
+    </button>
+
+</form>
+
+<hr>
+
+{% if plan|length == 0 %}
+
+<h3>No Plan Generated</h3>
+
+<p>
+    Choose a planner type and click Generate Plan.
+</p>
+
+{% else %}
+
+<h3>Generated Plan</h3>
+
+{% for day in plan %}
+
+<div class="stat-card">
+
+    <h3>
+        Day {{ loop.index }}
+    </h3>
+
+    <ul>
+        {% for ruku in plan[day] %}
+        <li>
+            Para {{ ruku[2] }}
+            -
+            Ruku {{ ruku[6] }}
+        </li>
+        {% endfor %}
+    </ul>
+
+    <a href="/hifz/practice/planner" class="dashboard-btn">Practice Current Day</a>
+
+</div>
+
+<br>
+
+{% endfor %}
+
+{% endif %}
+
+{% endblock %}
